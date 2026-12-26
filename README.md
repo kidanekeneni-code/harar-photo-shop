@@ -23,3 +23,6 @@ Open `index.html` in a browser.
 - `images/` - photos from Unsplash
 - `docs/Code-Explanation.md` - explanation of every part of the code
 - `docs/Code-Explanation.pdf` - same explanation as PDF
+
+## Interactive parts (plain JavaScript, no libraries)
+Gallery filter, lightbox with keyboard arrows/Esc and photo counter, live print-price calculator with 10% bulk discount for 10+ prints, booking-form validation, mobile menu.

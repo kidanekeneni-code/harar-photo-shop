@@ -134,3 +134,47 @@ bookingForm.addEventListener("submit", function (event) {
   message.className = "success";
   bookingForm.reset();
 });
+
+// 6. Lightbox keyboard: Esc closes, arrows move between visible photos
+var currentPhoto = 0;
+for (var q = 0; q < photos.length; q++) {
+  (function (index) {
+    photos[index].addEventListener("click", function () { currentPhoto = index; });
+  })(q);
+}
+function showPhoto(index) {
+  var visible = [];
+  for (var i = 0; i < photos.length; i++) {
+    if (!photos[i].classList.contains("hide")) visible.push(i);
+  }
+  if (visible.length === 0) return;
+  var pos = visible.indexOf(index);
+  pos = (pos + visible.length) % visible.length;
+  currentPhoto = visible[pos];
+  var image = photos[currentPhoto].getElementsByTagName("img")[0];
+  var caption = photos[currentPhoto].getElementsByTagName("figcaption")[0];
+  bigPhoto.src = image.src; bigPhoto.alt = image.alt;
+  bigCaption.textContent = caption.textContent + " (" + (pos + 1) + "/" + visible.length + ")";
+}
+document.addEventListener("keydown", function (event) {
+  if (lightbox.style.display !== "block") return;
+  if (event.key === "Escape") lightbox.style.display = "none";
+  if (event.key === "ArrowRight") showPhoto(currentPhoto + 1);
+  if (event.key === "ArrowLeft") showPhoto(currentPhoto - 1);
+});
+
+// 7. Live total: update price while typing, 10% discount for 10+ prints
+function liveTotal() {
+  var price = Number(document.getElementById("size").value);
+  var quantity = Number(document.getElementById("quantity").value);
+  var frame = document.getElementById("frame").checked;
+  if (quantity < 1 || isNaN(quantity)) return;
+  var total = price * quantity + (frame ? 200 * quantity : 0);
+  var note = "";
+  if (quantity >= 10) { total = Math.round(total * 0.9); note = " (10% bulk discount applied)"; }
+  document.getElementById("total").textContent = "Total: " + total + " birr" + note;
+}
+["size", "quantity", "frame"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", liveTotal);
+  document.getElementById(id).addEventListener("change", liveTotal);
+});
